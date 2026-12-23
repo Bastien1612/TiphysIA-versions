@@ -44,7 +44,7 @@ Sur Chromebook, TiphysIA fonctionne dans l'**environnement Linux** intégré à 
 1. Ouvre le **Terminal** (lanceur d'applications → **Terminal** ; clique sur **penguin** s'il te le demande).
 2. Copie cette commande (bouton de copie à droite du cadre) :
    ```
-   curl -fsSL https://github.com/Bastien1612/cerveau-ia-versions/releases/latest/download/installer_chromebook.sh | bash
+   curl -fsSL https://github.com/Bastien1612/TiphysIA-versions/releases/latest/download/installer_chromebook.sh | bash
    ```
 3. Colle-la dans le Terminal (**Ctrl + Maj + V**, ou clic droit), puis appuie sur **Entrée**.
 4. Attends deux à trois minutes. TiphysIA s'ouvre tout seul dans **Chrome**, à l'adresse `http://localhost:8766/`.
