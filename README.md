@@ -13,7 +13,16 @@ Pour ouvrir TiphysIA, il te faut une **clé d'accès personnelle** (elle commenc
 
 ## Installer sur Chromebook
 
-Sur Chromebook, TiphysIA fonctionne dans l'**environnement Linux** intégré à ChromeOS. Ces étapes sont **obligatoires** : ChromeOS ne permet pas d'installer TiphysIA autrement. Il faut compter environ 10 minutes la première fois, surtout pour l'étape 1. Ensuite, TiphysIA se lance en un clic.
+Sur Chromebook, TiphysIA fonctionne dans l'**environnement Linux** intégré à ChromeOS. Il faut compter environ 10 minutes la première fois, surtout pour l'étape 1. Ensuite, TiphysIA se lance en un clic.
+
+> **Message « Les installations de packages Debian ne sont plus prises en charge » ?** C'est normal : ChromeOS n'installe plus les fichiers `.deb` par double-clic ([annonce de Google](https://developers.google.com/chromeos/app-development/develop/news)). Tu n'as plus aucun fichier à télécharger : la commande de l'étape 2 fait tout.
+
+**Chromebooks compatibles**
+
+- Presque tous les Chromebooks sortis depuis 2019. Pour les plus anciens, regarde la [liste de Google](https://www.chromium.org/chromium-os/chrome-os-systems-supporting-linux/).
+- Processeur Intel, AMD, MediaTek ou Snapdragon (64 bits) : la bonne version est choisie toute seule.
+- Pas compatible si une école ou une entreprise a bloqué Linux.
+- Essayé dans les Linux officiels de ChromeOS (Debian 12 et 13), pas sur tous les modèles.
 
 ### Étape 1 — Activer Linux (une seule fois)
 
@@ -30,47 +39,21 @@ Sur Chromebook, TiphysIA fonctionne dans l'**environnement Linux** intégré à 
 
 > Tu ne trouves pas « Développeurs » ni « Linux » ? Ton Chromebook est sans doute géré par une école ou une entreprise qui a bloqué Linux. Dans ce cas, TiphysIA ne peut pas s'y installer.
 
-### Étape 2 — Savoir quel fichier télécharger
+### Étape 2 — Installer TiphysIA (une seule commande)
 
-Il existe deux fichiers, selon le processeur du Chromebook :
-
-| Le Terminal répond | Fichier à télécharger |
-|---|---|
-| `amd64` | `TiphysIA_<version>_amd64.deb` (processeur Intel ou AMD) |
-| `arm64` | `TiphysIA_<version>_arm64.deb` (processeur MediaTek ou Snapdragon) |
-
-Pour savoir lequel prendre :
-1. Ouvre le **Terminal** (lanceur d'applications → dossier **Applications Linux** → **Terminal**).
-2. Clique sur **penguin** s'il te le demande.
-3. Tape cette commande puis appuie sur **Entrée** :
+1. Ouvre le **Terminal** (lanceur d'applications → **Terminal** ; clique sur **penguin** s'il te le demande).
+2. Copie cette commande (bouton de copie à droite du cadre) :
    ```
-   dpkg --print-architecture
+   curl -fsSL https://github.com/Bastien1612/cerveau-ia-versions/releases/latest/download/installer_chromebook.sh | bash
    ```
-4. Note la réponse : `amd64` ou `arm64`.
+3. Colle-la dans le Terminal (**Ctrl + Maj + V**, ou clic droit), puis appuie sur **Entrée**.
+4. Attends deux à trois minutes. TiphysIA s'ouvre tout seul dans **Chrome**, à l'adresse `http://localhost:8766/`.
 
-### Étape 3 — Télécharger TiphysIA
+La commande choisit la version de ton processeur, la télécharge, vérifie qu'elle est intacte, l'installe et l'ouvre.
 
-1. Ouvre l'onglet **[Releases](../../releases/latest)** de ce dépôt (dernière version).
-2. Tout en bas, dans **Assets**, clique sur le fichier `.deb` qui correspond à ta réponse de l'étape 2.
-3. Le fichier arrive dans **Téléchargements**.
+**Les fois suivantes** : lanceur d'applications → dossier **Applications Linux** → **TiphysIA**. Conseil : épingle-le à l'étagère (clic droit sur l'icône → **Épingler**).
 
-### Étape 4 — Installer le paquet
-
-1. Ouvre l'appli **Fichiers**, puis **Téléchargements**.
-2. **Double-clique** sur le fichier `TiphysIA_….deb`.
-3. Une fenêtre « Installer l'application avec Linux » s'ouvre : clique sur **Installer**.
-4. Attends le message « Installation terminée » (environ une minute), puis clique sur **OK**.
-
-### Étape 5 — Lancer TiphysIA
-
-1. Ouvre le **lanceur d'applications** (le rond en bas à gauche, ou la touche 🔍).
-2. Ouvre le dossier **Applications Linux**, puis clique sur **TiphysIA**.
-3. Après quelques secondes, TiphysIA s'ouvre dans **Chrome**, à l'adresse `http://localhost:8766/`.
-4. Le premier lancement prend un peu plus de temps, car l'application se met en place.
-
-Conseil : ajoute cette page à tes **favoris** Chrome, ou épingle TiphysIA à l'étagère (clic droit sur l'icône → **Épingler**).
-
-### Étape 6 — Première ouverture
+### Étape 3 — Première ouverture
 
 1. Colle ta **clé d'accès** (`CERV-…`) puis valide.
 2. Suis l'assistant du premier lancement : choix du dossier de tes projets et des IA à brancher.
@@ -92,7 +75,7 @@ Conseil : ajoute cette page à tes **favoris** Chrome, ou épingle TiphysIA à l
 ## Mettre à jour
 
 - **Windows** : TiphysIA vérifie seul les nouvelles versions. Sinon, utilise le bouton **🔄** en haut à droite. La mise à jour garde tes données.
-- **Chromebook** : TiphysIA te prévient qu'une nouvelle version existe. Télécharge le nouveau `.deb` (étapes 3 et 4), puis installe-le par-dessus l'ancien. Tes données sont gardées.
+- **Chromebook** : TiphysIA te prévient qu'une nouvelle version existe. Colle de nouveau la commande de l'étape 2 dans le Terminal, quand aucune IA ne répond. Tes données sont gardées.
 
 Chaque fichier publié est **signé** (fichier `.sig` à côté). TiphysIA refuse d'installer un fichier modifié.
 
@@ -101,7 +84,7 @@ Chaque fichier publié est **signé** (fichier `.sig` à côté). TiphysIA refus
 ## En cas de problème
 
 - **Chromebook, rien ne s'ouvre après le clic sur TiphysIA** : attends 20 secondes, puis ouvre toi-même Chrome à l'adresse `http://localhost:8766/`.
-- **Chromebook, « Installer avec Linux » n'apparaît pas** : Linux n'est pas activé (étape 1), ou tu as pris le mauvais fichier (étape 2).
+- **Chromebook, « command not found » ou « unknown command »** : la commande a été collée ailleurs que dans le Terminal Linux (**penguin**).
 - **Chromebook, toujours bloqué** : dans le Terminal, tape `tiphysia` puis **Entrée**, et envoie à l'auteur le message qui s'affiche.
 - **Clé refusée** : vérifie que tu l'as copiée en entier, tirets compris. Si elle est toujours refusée, demande une nouvelle clé à l'auteur.
 
